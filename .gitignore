@@ -1,0 +1,13 @@
+# raw data cache (large, regenerable) — commit data/processed/ instead
+data/raw/
+
+# Excel lock/temp files
+~$*.xlsx
+*.tmp
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/

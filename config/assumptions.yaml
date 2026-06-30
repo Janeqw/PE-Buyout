@@ -1,0 +1,81 @@
+# EQT Holdings (Equity Trustees, ASX: EQT) — illustrative take-private LBO assumptions
+# Company figures are REAL (Yahoo Finance via yfinance, ~Jun 2026); pushed into the model by
+# build_lbo.py reading data/processed/target_financials.csv. LBO assumptions (debt, scenarios,
+# fees) are ILLUSTRATIVE modelling choices. Educational only; not investment advice; not a claim
+# about any real transaction. EQT is independent and not in any announced deal.
+
+meta:
+  project: asx-take-private-lbo
+  target: EQT Holdings Limited (ASX:EQT) — Equity Trustees
+  selection: chosen by a two-question screen of all 1,838 ASX-listed companies (data pipeline)
+  industry: Trustee / fiduciary & funds-management services (GICS Financial Services)
+  model_file: model/ASX_TakePrivate_LBO_v1.0.xlsx
+  currency: AUD
+  units: A$ millions (per-share in A$)
+  horizon_years: 5
+  status: illustrative (real financials, illustrative LBO assumptions)
+
+target:                       # A. Market & target — REAL (yfinance ~Jun 2026)
+  share_price_aud: 16.42
+  shares_outstanding_m: 26.79
+  existing_net_debt_m: -71.5        # NET CASH (cash 230, debt 159)
+  entry_ltm_ebitda_m: 70.7
+  entry_ltm_revenue_m: 193.0
+  entry_ebitda_margin: 0.366
+  current_ev_ebitda: 5.2
+  peer_anchor_ev_ebitda: 7.5        # screen-pool median (Financial Services)
+  share_52w_high: 34.76             # ~53% above current -> depressed
+  share_52w_low: 14.70
+  beta: 0.11                        # very defensive
+
+premium:                      # B. — illustrative
+  offer_premium: 0.30
+
+operating:                    # C. — REAL where derivable
+  capex_pct_revenue: 0.037          # capex A$7.1m / revenue
+  da_pct_revenue: 0.030             # illustrative (asset-light)
+  nwc_pct_revenue: 0.030            # illustrative
+  tax_rate: 0.30
+
+debt:                         # D. — ILLUSTRATIVE
+  senior_leverage_x: 3.50
+  mezz_leverage_x: 1.00
+  base_rate: 0.0431                 # REAL: RBA cash rate (pipeline)
+  senior_margin: 0.040
+  mezz_rate_all_in: 0.120
+  senior_mandatory_amort_pct: 0.010
+  cash_sweep_pct: 0.75
+  min_cash_m: 15.0
+  revolver_limit_m: 30.0
+
+fees:                         # E. — illustrative
+  transaction_fee_pct_ev: 0.020
+  financing_fee_pct_debt: 0.025
+
+returns_covenants:            # F.
+  target_irr_hurdle: 0.20
+  leverage_covenant_x: 6.00
+  dscr_covenant_min_x: 1.00
+
+scenarios:                    # exit_base = entry multiple (zero multiple expansion, LBO standard)
+  base:     {revenue_growth: 0.060, ebitda_margin_step: 0.0000, exit_multiple: 7.1,  senior_rate_addon: 0.000}
+  upside:   {revenue_growth: 0.080, ebitda_margin_step: 0.0020, exit_multiple: 7.8,  senior_rate_addon: 0.000}
+  downside: {revenue_growth: 0.020, ebitda_margin_step: -0.0030, exit_multiple: 5.7, senior_rate_addon: 0.010}
+  stress:   {revenue_growth: -0.020, ebitda_margin_step: -0.0060, exit_multiple: 4.6, senior_rate_addon: 0.020}
+
+# Verified model outputs (base case, premium 30%) — reproduced by the Excel master check:
+outputs_base:
+  offer_price_aud: 21.35
+  entry_ev_m: 500
+  entry_multiple_x: 7.1             # below the ~7.5x peer even after a 30% premium
+  sponsor_equity_m: 215
+  entry_net_leverage_x: 4.29
+  irr: 0.203
+  moic: 2.52
+  exit_equity_m: 542
+  break_even_premium: 0.306         # just above the 30% offered -> thin headroom
+  peak_leverage_x: 4.29            # identical every scenario -> ample debt capacity
+  verdict: Conditional Proceed (DD the ~53% price decline)
+
+# Bridge (base): EBITDA growth +169, multiple +2 (zero expansion), debt paydown +173, fees -18 -> +327 gain.
+# Foil: SmartGroup (SIQ) ranked 23 in the company screen — good business (Q1=70) but too expensive (Q2=49).

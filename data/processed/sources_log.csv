@@ -1,0 +1,4 @@
+fetched_at,source,url,rows,note
+2026-06-30T10:59:35,asx_listed_companies,https://asx.api.markitdigital.com/asx-research/1.0/companies/directory/file?access_token=83ff96335c2d45a094df02a206a39ff4,1838,
+2026-06-30T10:59:36,rba_cash_rate,https://www.rba.gov.au/statistics/tables/csv/f1.1-data.csv,1,cash_rate=4.31%
+2026-06-30T11:18:38,company_fundamentals,yfinance (.AX),1838,ok=1838 fail=0 of 1838

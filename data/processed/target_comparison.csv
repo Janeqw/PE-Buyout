@@ -1,0 +1,4 @@
+code,name,sector,mcap,margin,fcf_conv,beta,net_lev_now,evx,peer,disc_peer,px_vs_hi,entry_mult,sponsor_eq,entry_lev,base_irr,base_moic,down_irr,stress_irr,be_prem,peak_lev,min_dscr,verdict
+EQT,EQT HOLDINGS LIMITED,Financial Services,440,36.6,66,0.112,-1.0,5.17,7.5,31,-53,7.1,215,4.29,20.2,2.51,3.0,-23.9,30.4,4.29,1.75,Conditional Proceed
+JIN,JUMBO INTERACTIVE LIMITE,Consumer Services,392,45.0,68,0.549,0.9,5.954,11.7,49,-53,7.7,275,4.3,18.5,2.34,2.9,-18.5,25.8,4.3,1.8,Marginal (pay < 26%)
+TUA,TUAS LIMITED,Telecommunication Serv,1250,45.0,53,0.517,-6.2,10.109,12.4,18,-73,15.0,851,4.3,5.9,1.33,-8.0,-25.7,-1.0,4.3,0.46,Pass (too dear)

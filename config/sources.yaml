@@ -1,0 +1,53 @@
+# Data sources for the ASX take-private LBO pipeline.
+# Public, free data only. Discover-don't-assume: try the configured URL, else fail with a
+# clear manual-download instruction. Never fabricate data. Honour robots.txt / rate limits.
+
+asx_listed_companies:
+  name: ASX listed companies directory
+  description: All ASX-listed codes, names, GICS industry group, listing date, market cap
+  method: http_csv
+  url: "https://asx.api.markitdigital.com/asx-research/1.0/companies/directory/file?access_token=83ff96335c2d45a094df02a206a39ff4"
+  fallback_url: "https://www.asx.com.au/asx/research/ASXListedCompanies.csv"
+  output_raw: data/raw/asx_listed_companies_{date}.csv
+  output_processed: data/processed/asx_universe.csv
+
+company_fundamentals:
+  name: Company fundamentals (Yahoo Finance via yfinance)
+  description: Per-ticker price, market cap, shares, revenue, EBITDA, margins, debt, cash, FCF, EV/EBITDA, sector
+  method: yfinance
+  ticker_suffix: ".AX"
+  fields:
+    - longName
+    - sector
+    - industry
+    - marketCap
+    - sharesOutstanding
+    - currentPrice
+    - regularMarketPrice
+    - totalRevenue
+    - ebitda
+    - ebitdaMargins
+    - operatingMargins
+    - grossMargins
+    - totalDebt
+    - totalCash
+    - freeCashflow
+    - operatingCashflow
+    - enterpriseValue
+    - enterpriseToEbitda
+    - trailingPE
+    - beta
+    - fiftyTwoWeekHigh
+    - fiftyTwoWeekLow
+  rate_limit_seconds: 0.15        # light jitter between tickers
+  retries: 2
+  output_raw_dir: data/raw/fundamentals
+  output_processed: data/processed/fundamentals.csv
+
+rba_cash_rate:
+  name: RBA cash rate (base-rate proxy)
+  description: Reserve Bank of Australia cash rate target, base rate for debt pricing
+  method: http_csv
+  url: "https://www.rba.gov.au/statistics/tables/csv/f1.1-data.csv"
+  output_raw: data/raw/rba_f11_{date}.csv
+  fallback_value: 0.04            # used (clearly flagged) only if the RBA file is unreachable
